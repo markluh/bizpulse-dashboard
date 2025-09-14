@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth-provider";
 import type { Appointment, Expense, Revenue } from "@/lib/types";
 import {
   addDays,
   startOfToday,
 } from "date-fns";
-
 import { MainHeader } from "@/components/header";
 import {
   AddAppointmentDialog,
@@ -18,8 +19,18 @@ import { ProfitChart } from "@/components/dashboard/profit-chart";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { DollarSign, TrendingDown, TrendingUp } from "lucide-react";
+import Loading from "./loading";
 
 export default function DashboardPage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  React.useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
   const today = startOfToday();
   const [revenue, setRevenue] = React.useState<Revenue[]>([
     {
@@ -122,6 +133,10 @@ export default function DashboardPage() {
       currency: "USD",
     }).format(amount);
   };
+  
+  if (loading || !user) {
+    return <Loading />;
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col">

@@ -32,9 +32,9 @@ export function AIFormattedText({ text, category }: AIFormattedTextProps) {
           setFormattedText(result.formattedData);
         }
       } catch (error) {
-        console.error("Failed to format text with AI:", error);
+        // Fallback to original text on error without logging
         if (isMounted) {
-          setFormattedText(text); // Fallback to original text on error
+          setFormattedText(text);
         }
       } finally {
         if (isMounted) {

@@ -4,10 +4,6 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import type { Appointment, Expense, Revenue } from "@/lib/types";
-import {
-  addDays,
-  startOfToday,
-} from "date-fns";
 import { MainHeader } from "@/components/header";
 import {
   AddAppointmentDialog,
@@ -31,70 +27,9 @@ export default function DashboardPage() {
     }
   }, [user, loading, router]);
 
-  const today = startOfToday();
-  const [revenue, setRevenue] = React.useState<Revenue[]>([
-    {
-      id: "rev1",
-      source: "Web Design Gig",
-      amount: 3500,
-      date: addDays(today, -15),
-    },
-    {
-      id: "rev2",
-      source: "Logo Design",
-      amount: 1200,
-      date: addDays(today, -5),
-    },
-    {
-      id: "rev3",
-      source: "Consulting",
-      amount: 750,
-      date: addDays(today, -2),
-    },
-  ]);
-  const [expenses, setExpenses] = React.useState<Expense[]>([
-    {
-      id: "exp1",
-      description: "Figma Subscription",
-      amount: 15,
-      category: "Software",
-      date: addDays(today, -20),
-    },
-    {
-      id: "exp2",
-      description: "New MacBook Pro",
-      amount: 2499,
-      category: "Hardware",
-      date: addDays(today, -10),
-    },
-    {
-      id: "exp3",
-      description: "WeWork Hotdesk",
-      amount: 350,
-      category: "Rent",
-      date: addDays(today, -1),
-    },
-  ]);
-  const [appointments, setAppointments] = React.useState<Appointment[]>([
-    {
-      id: "apt1",
-      date: today,
-      time: "10:00",
-      description: "Kick-off meeting with Acme Inc.",
-    },
-    {
-      id: "apt2",
-      date: addDays(today, 2),
-      time: "14:30",
-      description: "Design review for Project Phoenix",
-    },
-     {
-      id: "apt3",
-      date: addDays(today, 2),
-      time: "16:00",
-      description: "Follow-up with John Doe",
-    },
-  ]);
+  const [revenue, setRevenue] = React.useState<Revenue[]>([]);
+  const [expenses, setExpenses] = React.useState<Expense[]>([]);
+  const [appointments, setAppointments] = React.useState<Appointment[]>([]);
 
   const totalRevenue = React.useMemo(
     () => revenue.reduce((sum, item) => sum + item.amount, 0),
